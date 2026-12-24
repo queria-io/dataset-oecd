@@ -1,6 +1,6 @@
 """OECD Data Explorer の SDMX API から、DATAFLOWS に挙げた統計の全期間・全系列を取る。
 
-1 件につき構造と値の 2 リクエスト。同じ IP からの回数に制限があるので、INTERVAL_SEC の間を空ける。
+1 件につき構造と値の 2 リクエスト。全体で約 40 リクエストを、INTERVAL_SEC の間を空けて送る。
 1 件でも失敗したら例外で止める。公開中のバージョンはそのまま残る。
 """
 
@@ -14,7 +14,7 @@ logger = logging.getLogger("pipelines")
 
 BASE = "https://sdmx.oecd.org/public/rest"
 USER_AGENT = "dataset-oecd (+https://github.com/queria-io/dataset-oecd)"
-INTERVAL_SEC = 60
+INTERVAL_SEC = 15
 
 # 同じ構造を分けただけの統計（国別など）は入れず、まとめて取れるものを選ぶ
 DATAFLOWS = [
@@ -28,7 +28,7 @@ DATAFLOWS = [
     "OECD.SDD.TPS:DSD_PRICES@DF_PRICES_ALL",  # 消費者物価（COICOP 1999）
     "OECD.SDD.TPS:DSD_PRICES_COICOP2018@DF_PRICES_C2018_ALL",  # 消費者物価（COICOP 2018）
     "OECD.SDD.TPS:DSD_LFS@DF_IALFS_UNE_M",  # 月次の失業率
-    "OECD.SDD.TPS:DSD_PDB@DF_PDB_LV",  # 生産性の水準
+    "OECD.SDD.TPS:DSD_PDB@DF_PDB",  # 生産性
     "OECD.ELS.SAE:DSD_EARNINGS@AV_AN_WAGE",  # 平均年間賃金
     "OECD.ECO.MPD:DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES",  # 住宅価格
     "OECD.ELS.HD:DSD_SHA@DF_SHA",  # 保健医療支出

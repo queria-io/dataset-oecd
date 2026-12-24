@@ -21,6 +21,7 @@ JOIN oecd.timeseries.observations o USING (dataflow, series_key)
 WHERE s.dataflow = 'OECD.SDD.TPS:DSD_PRICES_COICOP2018@DF_PRICES_C2018_ALL'
   AND s.ref_area = 'JPN' AND s.frequency = 'M'
   AND s.dimensions['UNIT_MEASURE'] = 'IX' AND s.dimensions['EXPENDITURE'] = '_T'
+  AND s.dimensions['ADJUSTMENT'] = 'N'
 ORDER BY 1, 2;
 ```
 

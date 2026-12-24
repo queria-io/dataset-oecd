@@ -17,6 +17,6 @@ columns:
   - {name: dataflow, title: 統計の ID}
   - {name: series_key, title: 系列キー, description: "次元のコードを「.」でつないだもの"}
   - {name: ref_area, title: 国・地域, description: 3 文字の国コード。国の集まりや、国の中の地域のコードもあります}
-  - {name: frequency, title: 期種, description: "A（年）・Q（四半期）・M（月）など", dimension: categorical}
+  - {name: frequency, title: 期種, description: "A（年）・Q（四半期）・M（月）など。期種の次元がない統計（平均賃金）では空です", dimension: categorical}
   - {name: dimensions, title: 次元のコード, description: "次元の ID からコードを引く MAP。例: dimensions['MEASURE']"}
   - {name: attributes, title: 系列の属性, description: "UNIT_MULT（10 の何乗倍か）や BASE_PER（基準時）など。統計によって異なります"}

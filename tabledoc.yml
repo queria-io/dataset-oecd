@@ -5,10 +5,10 @@ title:
   en: OECD Statistics
 description:
   ja: |-
-    経済協力開発機構（OECD）が Data Explorer で公開する統計のうち、GDP、物価、失業率、賃金、住宅価格、景気見通し、保健医療支出、所得分布など 20 件です。統計の一覧（dataflows）・次元（dimensions）・コードの名前（codes）・系列（series）・値（observations）の 5 つのテーブルに、どの統計も同じ列で収録しています。
+    経済協力開発機構（OECD）が Data Explorer で公開する統計のうち、GDP、物価、失業率、賃金、住宅価格、景気見通し、保健医療支出、所得分布、地域別の教育、温室効果ガスの排出量など 24 件です。統計の一覧（dataflows）・次元（dimensions）・コードの名前（codes）・系列（series）・値（observations）の 5 つのテーブルに、どの統計も同じ列で収録しています。
   en: |-
-    Twenty statistics published by the Organisation for Economic Co-operation and Development (OECD) in OECD Data Explorer, including GDP, prices, unemployment, wages, house prices, the Economic Outlook, health expenditure, and income distribution. Every statistic uses the same columns across five tables: statistics (dataflows), dimensions, code names (codes), series, and values (observations).
-topics: [OECD, GDP, 国民経済計算, 消費者物価指数, 失業率, 賃金, 住宅価格, 景気先行指数, 経済見通し, 購買力平価, 保健医療支出, 所得分布, 国際比較]
+    Twenty-four statistics published by the Organisation for Economic Co-operation and Development (OECD) in OECD Data Explorer, including GDP, prices, unemployment, wages, house prices, the Economic Outlook, health expenditure, income distribution, regional education, and greenhouse gas emissions. Every statistic uses the same columns across five tables: statistics (dataflows), dimensions, code names (codes), series, and values (observations).
+topics: [OECD, GDP, 国民経済計算, 消費者物価指数, 失業率, 賃金, 住宅価格, 景気先行指数, 経済見通し, 購買力平価, 保健医療支出, 所得分布, 温室効果ガス, 国際比較]
 language: en
 
 licenses:

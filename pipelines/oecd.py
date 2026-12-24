@@ -1,6 +1,6 @@
 """OECD Data Explorer の SDMX API から、DATAFLOWS に挙げた統計の全期間・全系列を取る。
 
-1 件につき構造と値の 2 リクエスト。全体で約 40 リクエストを、INTERVAL_SEC の間を空けて送る。
+1 件につき構造と値の 2 リクエスト。全体で約 50 リクエストを、INTERVAL_SEC の間を空けて送る。
 1 件でも失敗したら例外で止める。公開中のバージョンはそのまま残る。
 """
 
@@ -38,6 +38,10 @@ DATAFLOWS = [
     "OECD.DAF.INV:DSD_FDI@DF_FDI_AGGR_SUMM",  # 対外・対内直接投資
     "OECD.CFE.EDS:DSD_REG_DEMO@DF_DEMO",  # 地域の人口
     "OECD.CFE.EDS:DSD_REG_ECO@DF_ECO",  # 地域の経済
+    "OECD.CFE.EDS:DSD_REG_EDU@DF_EDU",  # 地域の教育
+    "OECD.ENV.EPI:DSD_AIR_GHG@DF_AIR_GHG",  # 温室効果ガスの排出量
+    "OECD.ENV.EPI:DSD_AIR_EMISSIONS@DF_AIR_EMISSIONS",  # 大気汚染物質の排出量
+    "OECD.ENV.EPI:DSD_WATER_TREAT@DF_WATER_TREAT",  # 下水処理の接続率
 ]
 
 

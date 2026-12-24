@@ -1,0 +1,12 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: {ja: 次元, en: Dimensions}
+description:
+  ja: 統計ごとの次元（国・地域、期種、指標など系列を分ける項目）の一覧です。position の順に、コードを「.」でつなぐと series_key になります。
+  en: Dimensions of each statistic, such as area, frequency, and measure. Joining their codes with "." in the order of position gives series_key.
+primary_key: [dataflow, position]
+sources: [data-explorer]
+columns:
+  - {name: dataflow, title: 統計の ID}
+  - {name: position, title: 順番}
+  - {name: dimension, title: 次元の ID}
+  - {name: name, title: 次元の名前, description: 英語}

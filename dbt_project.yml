@@ -1,0 +1,26 @@
+name: "oecd"
+version: "1.0.0"
+
+profile: "oecd"
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros", "shared/macros"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+vars:
+  public_names: true
+
+models:
+  oecd:
+    +database: oecd
+    +materialized: table
+    # raw は取得したまま、stg は型付けと列名の付け替え。どちらも mart の SQL に展開し、テーブルは作らない
+    timeseries:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

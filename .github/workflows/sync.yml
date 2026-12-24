@@ -1,0 +1,27 @@
+name: Apply
+
+on:
+  push:
+    branches: [main]
+  # 毎週月曜 3 時 37 分 (JST)。OECD の更新は統計ごとに違うので、週に 1 回まとめて取り直す。
+  # GitHub の定期実行は混む毎時 0 分に遅れやすいので、半端な分にする
+  schedule:
+    - cron: "37 18 * * 0"
+  workflow_dispatch:
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    # Queria への書き込みは GitHub Actions の OIDC で 1 時間のトークンを取って行う
+    permissions:
+      contents: read
+      id-token: write
+    uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
+    with:
+      dataset_name: oecd
+      timeout_minutes: 120
+    secrets:
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}

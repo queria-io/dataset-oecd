@@ -1,0 +1,28 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: {ja: 値, en: Observations}
+description:
+  ja: |-
+    値です。1 行が 1 系列の 1 期です。系列の内容は series にあり、dataflow と series_key で結合します。
+
+    - 期（period）は、年が 2024、四半期が 2024-Q1、月が 2024-01 です
+    - 値には series の attributes にある UNIT_MULT を掛けていません（3 なら単位は千）
+    - 経済見通しには予測の値が含まれます
+    - 値の無い期の行はありません。値は過去に遡って改定されます
+  en: |-
+    Values. Each row is one period of one series. Series details are in series; join on dataflow and series_key.
+
+    - period is 2024 for years, 2024-Q1 for quarters, and 2024-01 for months
+    - Values are not multiplied by UNIT_MULT in the attributes of series (3 means thousands)
+    - The Economic Outlook includes forecasts
+    - Periods without a value have no row. Values may be revised retroactively
+primary_key: [dataflow, series_key, period]
+sources: [data-explorer]
+columns:
+  - {name: dataflow, title: 統計の ID}
+  - {name: series_key, title: 系列キー}
+  - {name: period, title: 期}
+  - {name: year, title: 年, description: period の先頭 4 桁}
+  - {name: value, title: 値}
+  - {name: status, title: 値の状態, description: "A（通常）・E（推計）・P（速報）・B（系列の断絶）など", dimension: categorical}
+metrics:
+  - {name: value, expr: value}

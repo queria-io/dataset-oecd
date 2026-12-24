@@ -1,0 +1,17 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: {ja: 統計の一覧, en: Statistics}
+description:
+  ja: 収録している統計（SDMX のデータフロー）の一覧です。1 行が 1 件です。
+  en: A list of the statistics (SDMX dataflows) in this dataset. Each row is one statistic.
+primary_key: [dataflow]
+sources: [data-explorer]
+columns:
+  - {name: dataflow, title: 統計の ID, description: "作成部局と統計の ID を「:」でつないだもの。版は含みません"}
+  - {name: agency, title: 作成部局, dimension: categorical}
+  - {name: version, title: 版, description: 取得した時点の最新の版}
+  - {name: name, title: 名称, description: OECD の英語の名称}
+  - {name: description, title: 説明, description: OECD の英語の説明}
+  - {name: source_url, title: 出典 URL, description: OECD Data Explorer の統計のページ}
+  - {name: series_count, title: 系列の数}
+metrics:
+  - {name: series_count, agg: sum, expr: series_count}

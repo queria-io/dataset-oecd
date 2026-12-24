@@ -1,0 +1,22 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: {ja: 系列の一覧, en: Series}
+description:
+  ja: |-
+    系列の一覧です。1 行が 1 系列です。値は observations にあり、dataflow と series_key で結合します。
+
+    - 合計と内訳の系列が両方含まれています。合算すると重複します
+    - 同じ指標でも、単位・価格の基準・季節調整の違いごとに別の系列です
+  en: |-
+    A list of series. Each row is one series. Values are in observations; join on dataflow and series_key.
+
+    - Both totals and components are included, so summing them double counts
+    - The same measure has separate series for each unit, price base, and seasonal adjustment
+primary_key: [dataflow, series_key]
+sources: [data-explorer]
+columns:
+  - {name: dataflow, title: 統計の ID}
+  - {name: series_key, title: 系列キー, description: "次元のコードを「.」でつないだもの"}
+  - {name: ref_area, title: 国・地域, description: 3 文字の国コード。国の集まりや、国の中の地域のコードもあります}
+  - {name: frequency, title: 期種, description: "A（年）・Q（四半期）・M（月）など。期種の次元がない統計（平均賃金）では空です", dimension: categorical}
+  - {name: dimensions, title: 次元のコード, description: "次元の ID からコードを引く MAP。例: dimensions['MEASURE']"}
+  - {name: attributes, title: 系列の属性, description: "UNIT_MULT（10 の何乗倍か）や BASE_PER（基準時）など。統計によって異なります"}

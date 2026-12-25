@@ -42,6 +42,7 @@ DATAFLOWS = [
     "OECD.ENV.EPI:DSD_AIR_GHG@DF_AIR_GHG",  # 温室効果ガスの排出量
     "OECD.ENV.EPI:DSD_AIR_EMISSIONS@DF_AIR_EMISSIONS",  # 大気汚染物質の排出量
     "OECD.ENV.EPI:DSD_WATER_TREAT@DF_WATER_TREAT",  # 下水処理の接続率
+    "OECD.STI.STP:DSD_MSTI@DF_MSTI",  # 研究開発費と研究者（主要科学技術指標）
 ]
 
 

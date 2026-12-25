@@ -1,5 +1,7 @@
 """OECD Data Explorer の SDMX API から、DATAFLOWS に挙げた統計の全期間・全系列を取る。
 
+系列が多すぎる統計は、取る系列を SERIES_KEYS で絞る。
+
 1 件につき構造と値の 2 リクエスト。全体で約 50 リクエストを、INTERVAL_SEC の間を空けて送る。
 1 件でも失敗したら例外で止める。公開中のバージョンはそのまま残る。
 """
@@ -22,6 +24,7 @@ DATAFLOWS = [
     "OECD.SDD.NAD:DSD_NAMAIN10@DF_TABLE1",  # 年次 GDP
     "OECD.SDD.NAD:DSD_NAMAIN10@DF_TABLE3",  # 年次の雇用と人口
     "OECD.SDD.NAD:DSD_NAMAIN10@DF_TABLE4",  # 購買力平価と為替レート
+    "OECD.SDD.NAD:DSD_NASEC10@DF_TABLE11",  # 目的別（COFOG）の一般政府支出
     "OECD.ECO.MAD:DSD_EO@DF_EO",  # 経済見通し（最新号）
     "OECD.SDD.STES:DSD_KEI@DF_KEI",  # 主要な短期経済指標
     "OECD.SDD.STES:DSD_STES@DF_CLI",  # 景気先行指数
@@ -45,6 +48,12 @@ DATAFLOWS = [
     "OECD.STI.STP:DSD_MSTI@DF_MSTI",  # 研究開発費と研究者（主要科学技術指標）
 ]
 
+# 統計ごとの SDMX の系列キー。書いていない統計は全系列を取る
+SERIES_KEYS = {
+    # 一般政府（S13）の合計だけ。国・州・地方・社会保障基金の内訳は取らない
+    "OECD.SDD.NAD:DSD_NASEC10@DF_TABLE11": "A..S13..........",
+}
+
 
 def select(flows: list[sdmx.Dataflow], keys: list[str]) -> list[sdmx.Dataflow]:
     """keys の順に選ぶ。OECD の一覧から消えたものがあれば止める。"""
@@ -58,7 +67,7 @@ def select(flows: list[sdmx.Dataflow], keys: list[str]) -> list[sdmx.Dataflow]:
 def fetch(source: sdmx.Source, flow: sdmx.Dataflow, out: Path) -> None:
     structure = sdmx.structure(source, flow)
     data = out / "data.csv"
-    sdmx.download(source, flow, data)
+    sdmx.download(source, flow, data, key=SERIES_KEYS.get(flow.key, "all"))
     rows = sdmx.convert(data, structure, out, flow)
     data.unlink()
     if rows == 0:

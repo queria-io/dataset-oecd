@@ -223,7 +223,7 @@ requires-dist = [
     { name = "dbt-core", specifier = ">=1.11.2" },
     { name = "dbt-duckdb", specifier = ">=1.10.0" },
     { name = "fdl-cli", specifier = ">=0.19.0" },
-    { name = "sdmx-client", extras = ["convert"], specifier = ">=0.1.0" },
+    { name = "sdmx-client", extras = ["convert"], specifier = ">=0.1.1" },
 ]
 
 [[package]]
@@ -1221,11 +1221,11 @@ wheels = [
 
 [[package]]
 name = "sdmx-client"
-version = "0.1.0"
+version = "0.1.1"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/91/a3/d5c8feaa914baf373cd62134c3f5d25b87cfd1d535571ff9f42ff6110764/sdmx_client-0.1.0.tar.gz", hash = "sha256:48439a311758f79bb9007da82f3611c6d2d30c852924a014025e6d9dd4096293", size = 14728, upload-time = "2026-12-25T00:41:08.365Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ea/ae/79e5b0ca5109b6901afba8bce18cc40667040c185d4a645034e475ff796e/sdmx_client-0.1.1.tar.gz", hash = "sha256:935f617da038438b28994efe4ef29592ac715db654980b2346facd929c25907c", size = 15205, upload-time = "2026-12-25T01:46:30.382Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/be/de/87075cdefb33976445835faf8995b85931eee00e5115ba0d7594253c2ac2/sdmx_client-0.1.0-py3-none-any.whl", hash = "sha256:9ca29fd4751c35600d26519e6bbaa87b9ef0717a6fa3ccdc53e450ca6db39cc6", size = 8357, upload-time = "2026-12-25T00:41:07.702Z" },
+    { url = "https://files.pythonhosted.org/packages/a3/ad/8f0df404bbe7e710e88d4e9aca92410034b9137d302b53734a67940d7473/sdmx_client-0.1.1-py3-none-any.whl", hash = "sha256:f05f5854c52cd9ca9e0b04455b3786cfafd0d54336712d84deb531adc201faa4", size = 8718, upload-time = "2026-12-25T01:46:29.759Z" },
 ]
 
 [package.optional-dependencies]

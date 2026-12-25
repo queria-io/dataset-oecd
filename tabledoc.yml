@@ -10,6 +10,7 @@ description:
     Twenty-five statistics published by the Organisation for Economic Co-operation and Development (OECD) in OECD Data Explorer, including GDP, prices, unemployment, wages, house prices, the Economic Outlook, health expenditure, income distribution, regional education, greenhouse gas emissions, and research and development expenditure. Every statistic uses the same columns across five tables: statistics (dataflows), dimensions, code names (codes), series, and values (observations).
 topics: [OECD, GDP, 国民経済計算, 消費者物価指数, 失業率, 賃金, 住宅価格, 景気先行指数, 経済見通し, 購買力平価, 保健医療支出, 所得分布, 温室効果ガス, 研究開発費, 国際比較]
 language: en
+spatial_coverage: [AU, AT, BE, CA, CL, CO, CR, CZ, DK, EE, FI, FR, DE, GR, HU, IS, IE, IL, IT, JP, KR, LV, LT, LU, MX, NL, NZ, "NO", PL, PT, SK, SI, ES, SE, CH, TR, GB, US]
 
 licenses:
   - id: oecd-terms

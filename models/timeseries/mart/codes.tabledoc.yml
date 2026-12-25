@@ -6,7 +6,22 @@ description:
 primary_key: [dataflow, dimension, code]
 sources: [data-explorer]
 columns:
-  - {name: dataflow, title: 統計の ID}
-  - {name: dimension, title: 次元の ID}
-  - {name: code, title: コード}
-  - {name: name, title: 名前, description: 英語}
+  - name: dataflow
+    title:
+      ja: 統計の ID
+      en: Dataflow ID
+  - name: dimension
+    title:
+      ja: 次元の ID
+      en: Dimension ID
+  - name: code
+    title:
+      ja: コード
+      en: Code
+  - name: name
+    title:
+      ja: 名前
+      en: Name
+    description:
+      ja: 英語
+      en: In English

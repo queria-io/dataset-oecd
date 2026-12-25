@@ -8,7 +8,7 @@ import csv
 import logging
 from pathlib import Path
 
-from shared import sdmx
+import sdmx_client as sdmx
 
 logger = logging.getLogger("pipelines")
 

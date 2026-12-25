@@ -25,6 +25,8 @@ WHERE s.dataflow = 'OECD.SDD.TPS:DSD_PRICES_COICOP2018@DF_PRICES_C2018_ALL'
 ORDER BY 1, 2;
 ```
 
+`series` の `country_code` は、国の行だけに ISO 3166-1 の 3 文字コードが入る列です。ほかのデータセットと国で結合するときに使います。
+
 ## 出典と利用条件
 
 - 出典: OECD Data Explorer。引用するときは、`dataflows` の `name` と `source_url`、参照した日を書きます

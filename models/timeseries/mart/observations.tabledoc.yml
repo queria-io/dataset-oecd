@@ -18,11 +18,36 @@ description:
 primary_key: [dataflow, series_key, period]
 sources: [data-explorer]
 columns:
-  - {name: dataflow, title: 統計の ID}
-  - {name: series_key, title: 系列キー}
-  - {name: period, title: 期}
-  - {name: year, title: 年, description: period の先頭 4 桁}
-  - {name: value, title: 値}
-  - {name: status, title: 値の状態, description: "A（通常）・E（推計）・P（速報）・B（系列の断絶）など", dimension: categorical}
+  - name: dataflow
+    title:
+      ja: 統計の ID
+      en: Dataflow ID
+  - name: series_key
+    title:
+      ja: 系列キー
+      en: Series key
+  - name: period
+    title:
+      ja: 期
+      en: Time period
+  - name: year
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: period の先頭 4 桁
+      en: First 4 characters of period
+  - name: value
+    title:
+      ja: 値
+      en: Observation value
+  - name: status
+    title:
+      ja: 値の状態
+      en: Observation status
+    description:
+      ja: "A（通常）・E（推計）・P（速報）・B（系列の断絶）など"
+      en: A (normal value), E (estimated value), P (provisional value), B (time series break), and others
+    dimension: categorical
 metrics:
   - {name: value, expr: value}

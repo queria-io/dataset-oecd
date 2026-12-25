@@ -33,4 +33,6 @@ contributors:
 update_frequency: weekly
 schemas:
   - name: timeseries
-    title: 時系列統計
+    title:
+      ja: 時系列統計
+      en: Time series statistics

@@ -14,10 +14,52 @@ description:
 primary_key: [dataflow, series_key]
 sources: [data-explorer]
 columns:
-  - {name: dataflow, title: 統計の ID}
-  - {name: series_key, title: 系列キー, description: "次元のコードを「.」でつないだもの"}
-  - {name: ref_area, title: 国・地域, description: 3 文字の国コード。国の集まりや、国の中の地域のコードもあります}
-  - {name: country_code, title: 国コード, description: "ISO 3166-1 alpha-3 の 3 文字コード。国の集まりと、国の中の地域の行は空です", dimension: categorical, entity: country}
-  - {name: frequency, title: 期種, description: "A（年）・Q（四半期）・M（月）など。期種の次元がない統計（平均賃金）では空です", dimension: categorical}
-  - {name: dimensions, title: 次元のコード, description: "次元の ID からコードを引く MAP。例: dimensions['MEASURE']"}
-  - {name: attributes, title: 系列の属性, description: "UNIT_MULT（10 の何乗倍か）や BASE_PER（基準時）など。統計によって異なります"}
+  - name: dataflow
+    title:
+      ja: 統計の ID
+      en: Dataflow ID
+  - name: series_key
+    title:
+      ja: 系列キー
+      en: Series key
+    description:
+      ja: "次元のコードを「.」でつないだもの"
+      en: Dimension codes joined with "."
+  - name: ref_area
+    title:
+      ja: 国・地域
+      en: Reference area
+    description:
+      ja: 3 文字の国コード。国の集まりや、国の中の地域のコードもあります
+      en: 3-letter country code. There are also codes for groups of countries and for regions within countries
+  - name: country_code
+    title:
+      ja: 国コード
+      en: Country code
+    description:
+      ja: "ISO 3166-1 alpha-3 の 3 文字コード。国の集まりと、国の中の地域の行は空です"
+      en: ISO 3166-1 alpha-3 code (3 letters). Empty in rows for groups of countries and for regions within countries
+    dimension: categorical
+    entity: country
+  - name: frequency
+    title:
+      ja: 期種
+      en: Frequency of observation
+    description:
+      ja: "A（年）・Q（四半期）・M（月）など。期種の次元がない統計（平均賃金）では空です"
+      en: A (annual), Q (quarterly), M (monthly), and others. Empty for statistics without a frequency dimension (average wages)
+    dimension: categorical
+  - name: dimensions
+    title:
+      ja: 次元のコード
+      en: Dimension codes
+    description:
+      ja: "次元の ID からコードを引く MAP。例: dimensions['MEASURE']"
+      en: "A MAP that looks up codes by dimension ID. Example: dimensions['MEASURE']"
+  - name: attributes
+    title:
+      ja: 系列の属性
+      en: Series attributes
+    description:
+      ja: "UNIT_MULT（10 の何乗倍か）や BASE_PER（基準時）など。統計によって異なります"
+      en: UNIT_MULT (power of 10), BASE_PER (base period), and others. They differ by statistic

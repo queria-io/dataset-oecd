@@ -6,12 +6,49 @@ description:
 primary_key: [dataflow]
 sources: [data-explorer]
 columns:
-  - {name: dataflow, title: 統計の ID, description: "作成部局と統計の ID を「:」でつないだもの。版は含みません"}
-  - {name: agency, title: 作成部局, dimension: categorical}
-  - {name: version, title: 版, description: 取得した時点の最新の版}
-  - {name: name, title: 名称, description: OECD の英語の名称}
-  - {name: description, title: 説明, description: OECD の英語の説明}
-  - {name: source_url, title: 出典 URL, description: OECD Data Explorer の統計のページ}
-  - {name: series_count, title: 系列の数}
+  - name: dataflow
+    title:
+      ja: 統計の ID
+      en: Dataflow ID
+    description:
+      ja: "作成部局と統計の ID を「:」でつないだもの。版は含みません"
+      en: The agency and the dataflow ID joined with ":". The version is not included
+  - name: agency
+    title:
+      ja: 作成部局
+      en: Agency
+    dimension: categorical
+  - name: version
+    title:
+      ja: 版
+      en: Version
+    description:
+      ja: 取得した時点の最新の版
+      en: The latest version at the time of retrieval
+  - name: name
+    title:
+      ja: 名称
+      en: Name
+    description:
+      ja: OECD の英語の名称
+      en: Official OECD name in English
+  - name: description
+    title:
+      ja: 説明
+      en: Description
+    description:
+      ja: OECD の英語の説明
+      en: OECD description in English
+  - name: source_url
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: OECD Data Explorer の統計のページ
+      en: Page of the statistic in OECD Data Explorer
+  - name: series_count
+    title:
+      ja: 系列の数
+      en: Number of series
 metrics:
   - {name: series_count, agg: sum, expr: series_count}

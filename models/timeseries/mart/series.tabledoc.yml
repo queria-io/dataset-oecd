@@ -34,13 +34,22 @@ columns:
     description:
       ja: 3 文字の国コード。国の集まりや、国の中の地域のコードもあります
       en: 3-letter country code. There are also codes for groups of countries and for regions within countries
-  - name: country_code
+  - name: iso3_code
     title:
-      ja: 国コード
-      en: Country code
+      ja: 国コード（3 文字）
+      en: Country code (3-letter)
     description:
       ja: "ISO 3166-1 alpha-3 の 3 文字コード。国の集まりと、国の中の地域の行は空です"
       en: ISO 3166-1 alpha-3 code (3 letters). Empty in rows for groups of countries and for regions within countries
+    dimension: categorical
+    entity: country
+  - name: country_code
+    title:
+      ja: 国コード（前の名前）
+      en: Country code (earlier name)
+    description:
+      ja: iso3_code と同じ値の、前の名前の列。新しい SQL では iso3_code を使う
+      en: Earlier name of iso3_code, with the same values. Use iso3_code in new SQL
     dimension: categorical
     entity: country
   - name: frequency

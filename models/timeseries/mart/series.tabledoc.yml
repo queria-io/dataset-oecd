@@ -6,11 +6,13 @@ description:
 
     - 合計と内訳の系列が両方含まれています。合算すると重複します
     - 同じ指標でも、単位・価格の基準・季節調整の違いごとに別の系列です
+    - OECD が値を 1 つも公表していない系列もあります。地域の教育（DF_EDU）に多く、observations に行がありません
   en: |-
     A list of series. Each row is one series. Values are in observations; join on dataflow and series_key.
 
     - Both totals and components are included, so summing them double counts
     - The same measure has separate series for each unit, price base, and seasonal adjustment
+    - Some series have no published value at all, mostly in regional education (DF_EDU). They have no row in observations
 primary_key: [dataflow, series_key]
 sources: [data-explorer]
 columns:

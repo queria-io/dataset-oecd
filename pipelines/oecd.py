@@ -7,7 +7,9 @@
 """
 
 import csv
+import html
 import logging
+import re
 from pathlib import Path
 
 import sdmx_client as sdmx
@@ -75,11 +77,16 @@ def fetch(source: sdmx.Source, flow: sdmx.Dataflow, out: Path) -> None:
     logger.info(f"oecd: {flow.key} {rows} rows")
 
 
+def plain_text(text: str) -> str:
+    """HTML の説明から、タグを外して文字参照（&nbsp; など）を文字に直す。"""
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", text)).split())
+
+
 def write_dataflows(flows: list[sdmx.Dataflow], path: Path) -> None:
     with open(path, "w", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(["dataflow", "version", "name", "description"])
-        writer.writerows([w.key, w.version, w.name, w.description] for w in flows)
+        writer.writerows([w.key, w.version, w.name, plain_text(w.description)] for w in flows)
 
 
 def run(out: Path, keys: list[str] = DATAFLOWS) -> None:

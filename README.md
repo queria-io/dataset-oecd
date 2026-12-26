@@ -29,13 +29,13 @@ ORDER BY 1, 2;
 
 ```sql
 WITH spending AS (
-  SELECT s.country_code, o.period, o.value
+  SELECT s.iso3_code, o.period, o.value
   FROM oecd.timeseries.series s
   JOIN oecd.timeseries.observations o USING (dataflow, series_key)
   WHERE s.dataflow = 'OECD.SDD.NAD:DSD_NASEC10@DF_TABLE11'
     AND s.dimensions['TRANSACTION'] = 'OTE' AND s.dimensions['EXPENDITURE'] = 'GF02'
 ), gdp AS (
-  SELECT s.country_code, o.period, o.value
+  SELECT s.iso3_code, o.period, o.value
   FROM oecd.timeseries.series s
   JOIN oecd.timeseries.observations o USING (dataflow, series_key)
   WHERE s.dataflow = 'OECD.SDD.NAD:DSD_NAMAIN10@DF_TABLE1'
@@ -43,15 +43,15 @@ WITH spending AS (
     AND s.dimensions['UNIT_MEASURE'] = 'XDC' AND s.dimensions['TRANSFORMATION'] = 'N'
     AND s.dimensions['TABLE_IDENTIFIER'] = 'T0101'
 )
-SELECT country_code, period, round(100 * spending.value / gdp.value, 2) AS percent_of_gdp
-FROM spending JOIN gdp USING (country_code, period)
-WHERE country_code IS NOT NULL
+SELECT iso3_code, period, round(100 * spending.value / gdp.value, 2) AS percent_of_gdp
+FROM spending JOIN gdp USING (iso3_code, period)
+WHERE iso3_code IS NOT NULL
 ORDER BY 1, 2;
 ```
 
 `EXPENDITURE` は国連の政府支出の機能別分類（COFOG）です。`GF02` は防衛、`GF07` は保健、`GF09` は教育、`GF10` は社会保護で、`GF0201` のような 6 文字のコードはその内訳、`_T` は合計です。
 
-`series` の `country_code` は、国の行だけに ISO 3166-1 の 3 文字コードが入る列です。ほかのデータセットと国で結合するときに使います。
+`series` の `iso3_code` は、国の行だけに ISO 3166-1 の 3 文字コードが入る列です。ほかのデータセットと国で結合するときに使います。
 
 ## 読むときの注意
 

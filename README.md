@@ -65,3 +65,7 @@ ORDER BY 1, 2;
 - 出典: OECD Data Explorer。引用するときは、`dataflows` の `name` と `source_url`、参照した日を書きます
 - 利用条件は [OECD Terms and Conditions](https://www.oecd.org/en/about/terms-conditions.html) に従います。第三者が権利を持つデータには別の条件が付くことがあります
 - コードと値は OECD が公表したものを変えずに収録しています
+
+## ライセンス
+
+このリポジトリのコードのライセンスは [MIT](LICENSE.md) です。データには適用されません。データの利用条件は、出典の説明を確認してください。

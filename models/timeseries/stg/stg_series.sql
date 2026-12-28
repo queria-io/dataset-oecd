@@ -14,7 +14,6 @@ select
             and dimensions['REF_AREA'] not in ('DAE', 'WXD')
             then dimensions['REF_AREA']
     end as iso3_code,
-    iso3_code as country_code,
     dimensions['FREQ'] as frequency,
     dimensions,
     attributes

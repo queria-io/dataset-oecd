@@ -1,4 +1,5 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: timeseries.dimensions
 title: {ja: 次元, en: Dimensions}
 description:
   ja: 統計ごとの次元（国・地域、期種、指標など系列を分ける項目）の一覧です。position の順に、コードを「.」でつなぐと series_key になります。

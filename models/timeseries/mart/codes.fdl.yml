@@ -1,4 +1,5 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: timeseries.codes
 title: {ja: コードの名前, en: Code names}
 description:
   ja: 次元に使われているコードと名前の対応です。series の dimensions に出てくるコードだけを収録しています。
